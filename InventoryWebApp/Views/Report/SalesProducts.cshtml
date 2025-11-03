@@ -1,0 +1,41 @@
+﻿@model IEnumerable<InventoryWebApp.Models.PurchaseProductReport>
+
+@{
+    ViewData["Title"] = "Звіт продажів по товарах";
+}
+
+
+
+<h3>Звіт продажів по товарах</h3>
+<div class="col-md-12">
+    <p></p>
+</div>
+@if (Model != null && Model.Any())
+{
+    <div class="row col-md-12">
+        <table class="table" id="searchResultsTable"> 
+    
+        <thead>
+            <tr>
+                <th>Id товару</th>
+                <th>Назва товару</th>
+                <th>Загальна кількість</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.ProductId</td>
+                    <td>@item.ProductName</td>
+                    <td>@item.TotalQuantity</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+    </div>
+}
+else
+{
+    <p>Нет данных для отображения.</p>
+}

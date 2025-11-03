@@ -1,0 +1,47 @@
+﻿@using System.Security.Claims
+@model IEnumerable<InventoryRepository.Models.AccountModels.UserRoleModel>
+@{
+    ViewData["Title"] = "Ролі";
+}
+
+<h2>Список ролей</h2>
+@if(Model !=null)
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>
+                    Найменування ролі
+                </th>               
+                <th>
+                    Наявність доступу
+                </th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.RoleName)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.IsHaveAccess)
+                    </td>
+                    <td>
+                        @if (User.Identity.IsAuthenticated)
+                        {
+                            <a asp-route-id="@item.CounterId" asp-controller="Role" asp-action="GetRoleByApplicationUser" class="btn btn-primary">Редагувати</a>
+
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <p>No roles for you</p>
+}

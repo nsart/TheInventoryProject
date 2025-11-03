@@ -1,0 +1,35 @@
+﻿@using InventoryRepository.Models.ViewModels;
+@model InventoryRepository.Models.AccountModels.UserRoleModel;
+@{
+    ViewData["Title"] = "Редагування ролі";
+}
+
+
+<h2>Редагування ролі</h2>
+@if (Model != null)
+{
+   
+                
+                <form asp-action="UpdateUserRole">
+                    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                    <div class="form-group">
+                        <input asp-for="@Model.ApplicationUserId" type="hidden" class="form-control" />
+                    </div>
+                    <div class="form-group">
+                        <label asp-for="@Model.RoleName" class="control-label"></label>
+                        <input asp-for="@Model.RoleName" class="form-control" />
+                        <span asp-validation-for="@Model.RoleName" class="text-danger"></span>
+                    </div>
+                    <div class="form-group">                        
+                        <input type="checkbox" asp-for="@Model.IsHaveAccess" />
+                        <label asp-for="@Model.IsHaveAccess">Check</label>
+                    </div>
+                    <div class="form-group">
+                        <input type="submit" value="Save" class="btn btn-primary" />
+                    </div>
+                </form>
+}
+else
+{
+    <p>Для вас відсутні ролі</p>
+}

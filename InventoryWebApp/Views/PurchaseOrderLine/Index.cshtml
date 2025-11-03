@@ -1,0 +1,67 @@
+﻿@using InventoryRepository.Paging;
+@using InventoryRepository.Models.ViewModels.PurchaseOLine;
+@model PagedResult<InventoryRepository.Models.ViewModels.PurchaseOLine.PurchaseOrderLineModel>
+
+@{
+    ViewData["Title"] = "Пул закупівель";
+}
+
+<div class="row col-md-12">
+    <div class="col-md-6">
+        Створити пул закупівель
+        <a asp-action="Create" class="btn btn-primary">Додати</a>
+    </div>
+    <div class="row col-md-12">
+        <table class="table" id="searchResultsTable">
+                <thead>
+                    <tr>
+                        <th>
+                            Id
+                        </th>
+                        <th>
+                            Id змовлення на купівлю
+                        </th>
+                        <th>
+                            Товар
+                        </th>                        
+                        <th>
+                            Кількість
+                        </th>
+                        <th>
+                            Ціна(грн)
+                        </th>
+                        <th>
+                            Підсумкова вартість(грн)
+                        </th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+            @foreach (var item in Model.Data) {
+                    <tr>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.PurchaseOrderLineId)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.PurchaseOrderId)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.ProductId)
+                        <td>
+                            @Html.DisplayFor(modelItem => item.Quantity)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.Price)
+                        <td>
+                            @Html.DisplayFor(modelItem => item.Total)
+                        </td>
+                        <td>
+                            <a asp-route-id="@item.PurchaseOrderLineId" asp-action="Edit" class="btn btn-primary">Edit</a>
+                            <a asp-route-id="@item.PurchaseOrderLineId" asp-action="Delete" class="btn btn-primary">Delete</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

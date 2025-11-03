@@ -1,0 +1,72 @@
+﻿@using InventoryRepository.Paging;
+@using InventoryRepository.Models.ViewModels;
+@model PagedResult<InventoryRepository.Models.ViewModels.VendorVM.VendorModel>
+
+@{
+    ViewData["Title"] = "Продавці";
+}
+
+
+<div class="row col-md-12">
+    <div class="col-6">
+        Створити продавця
+        <a asp-action="Create" class="btn btn-primary">Додати</a>
+    </div>
+    <div class="col-6">
+        <partial name="_search" />
+    </div>
+    <div class="col-12">
+        <h2>
+            <a id="exportBtn" style="cursor:pointer"><i class="fas fa-file-report"></i>Експортувати поточні дані</a>
+        </h2>
+    </div>
+    <div class="col-md-12">
+        <p></p>
+    </div>
+    <div class="row col-md-12">
+        <table class="table" id="searchResultsTable">
+    <thead>
+        <tr>
+            <th>
+                Id
+            </th>
+            <th>
+                Ім'я продавця
+            </th>            
+            <th>
+                Email
+            </th>
+            <th>
+                Контактна особа
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model.Data) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.VendorId)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.VendorName)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Email)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.ContactPerson)
+            </td>
+            <td>
+                <a asp-route-id="@item.VendorId" asp-action="Edit" class="btn btn-primary">Редагувати</a>
+                <a asp-route-id="@item.VendorId" asp-action="Delete" class="btn btn-primary">Видалити</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>
+</div>
+</div>
+@section scripts {
+    <script src="~/js/exportfile.js"></script>
+}

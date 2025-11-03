@@ -1,0 +1,87 @@
+﻿<ul class="nav flex-column">
+    @if (User.IsInRole("Категорія покупця"))
+    {
+        <li class="nav-item">
+            <a asp-action="Index" asp-controller="CustomerType" class="nav-link">
+                <i class="fas fa-home mr-2"></i>
+                Категорія покупця
+            </a>
+        </li>
+    }
+    @if (User.IsInRole("Покупець"))
+    {
+        <li class="nav-item">
+            <a asp-action="Index" asp-controller="Customer" class="nav-link">
+                <i class="fas fa-user mr-2"></i>
+                Покупець
+            </a>
+        </li>
+    }
+    @if (User.IsInRole("Продавець"))
+    {
+        <li class="nav-item">
+            <a asp-action="Index" asp-controller="Vendor" class="nav-link">
+                <i class="fas fa-user mr-2"></i>
+                Продавець
+            </a>
+        </li>
+    }
+    @if (User.IsInRole("Товар"))
+    {
+        <li class="nav-item">
+            <a asp-action="Index" asp-controller="Product" class="nav-link">
+                <i class="fas fa-bell fa- mr-2"></i>
+                Товар
+            </a>
+        </li>
+    }
+
+    <li class="nav-item">
+        <a asp-action="Index" asp-controller="Role" class="nav-link active">
+            <i class="fas fa-cog mr-2"></i>
+            Роль
+        </a>
+    </li>
+    @if (User.IsInRole("Замовлення на продаж"))
+    {
+        <li class="nav-item">
+            <a asp-action="Index" asp-controller="SalesOrder" class="nav-link">
+                <i class="fas fa-star bi-cloud-arrow-down mr-2"></i>
+                Замовлення на продаж
+            </a>
+        </li>
+    }
+    @if (User.IsInRole("Пул продажів"))
+    {
+        <li class="nav-item">
+            <a asp-action="Index" asp-controller="SalesOrderLine" class="nav-link active">
+                <i class="fas fa-paperclip fa- mr-2"></i>
+                Пул продажів
+            </a>
+        </li>
+    }
+    @if (User.IsInRole("Замовлення на купівлю"))
+    {
+        <li class="nav-item">
+            <a asp-action="Index" asp-controller="PurchaseOrder" class="nav-link">
+                <i class="fas fa-star bi-cloud-arrow-down mr-2"></i>
+                Замовлення на купівлю
+            </a>
+        </li>
+    }
+    @if (User.IsInRole("Пул закупівель"))
+    {
+        <li class="nav-item">
+            <a asp-action="Index" asp-controller="PurchaseOrderLine" class="nav-link">
+                <i class="fas fa-paperclip fa- mr-2"></i>
+                Пул купівель
+            </a>
+        </li>
+    }
+    <li class="nav-item">
+        <a asp-action="Index" asp-controller="Report" class="nav-link">
+            <i class="fas fa-file fa- mr-2"></i>
+            Звіти
+        </a>
+    </li>
+</ul>

@@ -1,0 +1,106 @@
+﻿@using InventoryRepository.Paging;
+@using InventoryRepository.Models.ViewModels.OrderVM;
+@model PagedResult<InventoryRepository.Models.ViewModels.OrderVM.OrderModel>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<div class="row">
+    <div class="col-6">
+        Add New Customer
+        <a asp-action="Create" class="btn btn-primary">Add</a>
+    </div>
+    <div class="row">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>
+                       id
+                    </th>
+                    <th>
+                       CustomerId
+                    </th>
+                    <th>
+                       OrderType
+                    </th>
+                    <th>
+                       OrderStatus
+                    </th>
+                    <th>
+                       SubTotal
+                    </th>
+                    <th>
+                       ProductDiscount
+                    </th>
+                    <th>
+                       Tax
+                    </th>
+                    <th>
+                       ShippingCharges
+                    </th>
+                    <th>
+                       Total
+                    </th>
+                    <th>
+                       CreatedAt
+                    </th>
+                    <th>
+                       Description
+                    </th>
+                    <th>
+                       UpdatedAt
+                    </th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model.Data) {
+                        <tr>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.Id)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.CustomerId)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.OrderType)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.OrderStatus)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.SubTotal)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.ProductDiscount)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.Tax)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.ShippingCharges)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.Total)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.CreatedAt)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.Description)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.UpdatedAt)
+                            </td>
+                            <td>
+                                <a asp-route-id="@item.Id" asp-action="Edit" class="btn btn-primary">Edit</a>
+                                <a asp-route-id="@item.Id" asp-action="Details" class="btn btn-primary">Details</a>
+                                <a asp-route-id="@item.Id" asp-action="Delete" class="btn btn-primary">Delete</a>
+                            </td>
+                        </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
